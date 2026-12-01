@@ -15,6 +15,7 @@ RUN npm run build
 
 # Stage 2: Nginx
 FROM nginx:1.27-alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 COPY --from=builder /app/dist/spa /usr/share/nginx/html
 
